@@ -1,9 +1,9 @@
 # Architecture
 
-Status: architecture design with a limited authorized foundation extension: isolated
-PostgreSQL 17 development databases, initial Alembic migrations and validated synthetic
-CSV import. Production identity, tenant isolation, research analytics and reporting remain
-unimplemented. Execution evidence and exact migration/import results belong in `PROGRESS.md`.
+Status: synthetic application-ready research implemented: validated ingestion, financial
+analytics, immutable publication, authenticated read-only APIs and an independent app
+HTTP consumer. Production identity, tenant business workflows and reporting remain
+future milestones. Actual execution receipts are in PROGRESS.md.
 
 ## Solution boundaries
 
@@ -23,14 +23,14 @@ pipeline database. Separate PostgreSQL instances in local Compose make that boun
 visible; a production cluster may host separate databases with separately authorized roles.
 Do not introduce cross-database foreign keys, shared ORM models or shared private tables.
 
-## Phase 0 runtime
+## Current runtime
 
-Foundation APIs expose process health and their OpenAPI description. Initial migrations
-and synthetic import extend infrastructure; research APIs remain pending. A successful
-health response proves the API process responds; it does not prove database connectivity,
-market-data freshness or readiness for tenant traffic. Business endpoints stay absent
-until authentication, authorization and integration tests accompany them. Compose is
-development infrastructure, not a production deployment configuration.
+Both services retain explicit process liveness endpoints. The pipeline also serves
+authenticated versioned research through a SELECT-only database role. RIA-App consumes
+this over HTTP and has no pipeline database credentials. Readiness is verified by the
+all-universe consumer and independent financial oracle, not inferred from liveness.
+Tenant business endpoints remain absent until identity/object authorization and tests
+accompany them. Compose remains local development infrastructure.
 
 ## Intended modules
 

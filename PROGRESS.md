@@ -8,7 +8,8 @@ safe utility for selecting and refreshing a dataset folder. All observations rem
 **SYNTHETIC_DEVELOPMENT_ONLY**. Application tenant/business UI work is the next milestone.
 
 Branch: `feature/investment-research-data`, based on merged main `36386dc` (PR #1).
-New review PR and commit references follow after the implementation branch is pushed.
+Implementation commit: `d83ffae`. Review PR: https://github.com/gorbani913/RIA/pull/2
+(open draft while remote CI is verified). This follow-up changes documentation only.
 No automatic merge or force-push is authorized. Main is unchanged by this milestone.
 
 ## Published dataset and application proof
@@ -96,7 +97,8 @@ path_separator and SQLAlchemy Result.tuples). Future cleanup can address these i
 Both workflows include quality checks on Python3.12/3.13 and PostgreSQL/Docker integration.
 Producer changes trigger the consumer workflow. Pipeline CI independently reconciles all100
 published securities; app CI starts the actual producer and verifies the full universe over HTTP.
-Remote results are pending initial push and will be recorded in the review PR/checks.
+Both workflows have been triggered for the pushed branch/PR. Final remote conclusions
+are recorded in the PR checks and review description after verification.
 Branch protection remains unavailable under the private repository plan (verified HTTP403
 in Phase0); it is not active. No repository visibility change or merge has been performed.
 

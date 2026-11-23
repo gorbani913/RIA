@@ -14,7 +14,8 @@ APIs that RIA-App can retrieve. No business/frontend completion is claimed.
 - Initial workspace contained only 11 RIA-Data files and no Git repository.
 - Remote initially had no branches, tags, commits or Actions workflows.
 - Established empty main commit `d8d75f9`; implementation branch `feature/repository-foundation`.
-- Foundation commit and review PR are being prepared; their references follow in this log.
+- Foundation implementation commit: `bea4dd1`. Draft review PR: https://github.com/gorbani913/RIA/pull/1.
+  This log update and insignificant SQL whitespace cleanup follow that tested code commit.
 - No force-push or merge. Existing source files were preserved byte-for-byte.
 - Branch protection GET returned HTTP403, requiring GitHub Pro or public visibility.
   **Protection is not active.** Repository visibility remains private.
@@ -86,7 +87,9 @@ Commands and reproduction instructions are in SETUP.md and TESTING.md.
   start times and mounts; **all 3 original volumes** retain their metadata. Old ria-postgres
   remains stopped. All 11 original source SHA-256 hashes match the initial inventory.
 
-Remote CI results will be recorded separately after the review branch is pushed.
+Remote GitHub Actions were triggered for the pushed branch; Application CI and Pipeline CI
+were observed in progress. Final remote results are recorded in the PR checks and this log
+when available. The pull request is open and unmerged.
 
 ## Review findings and limits
 

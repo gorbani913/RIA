@@ -78,3 +78,16 @@ integration, migrations, image builds and dependency scans. App CI adds tenant i
 frontend checks and critical end-to-end flows as those modules are introduced. Shared
 contract changes run both. Remote passing checks and branch rules must be verified through
 GitHub; never infer enforcement from local YAML. Record skipped checks and exact blockers.
+
+## Executable research verification
+
+The full Compose test image runs calculation oracles, source discovery, isolated PostgreSQL
+publication/SQL immutability, numeric screening, refresh additions/corrections and rollback.
+App tests exercise an independent real HTTP test server, version pinning, decimal/date/text
+fields, unavailable values, metadata counts, safe errors and bounded retries. App CI also
+starts the actual producer and executes its client inside the app container.
+
+`RIA-DataPipeline/scripts/verify_research.py` independently verifies every published
+security's core statistics using 50-digit Decimal centered moments. It uses the read-only
+API database role and saves no financial records. Actual receipts and coverage belong in
+PROGRESS.md and docs/research-readiness.json.

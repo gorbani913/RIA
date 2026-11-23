@@ -33,6 +33,10 @@ services:
       context: ..
       dockerfile: infrastructure/Dockerfile
     container_name: ria-app-v1-api
+    environment:
+      RIA_MARKET_DATA_URL: http://ria-market-data:8101
+      RIA_MARKET_DATA_API_KEY: ${RIA_MARKET_DATA_API_KEY:?Run scripts/init_dev_env.py}
+    networks: [default, market-data]
     ports: ["127.0.0.1:8102:8102"]
     depends_on:
       migrate:
@@ -56,3 +60,7 @@ services:
 volumes:
   app-postgres-v1:
     name: ria-app-v1-postgres-data
+networks:
+  market-data:
+    name: ria-market-data-v1
+    external: true

@@ -70,3 +70,21 @@ The application consumes published research APIs and builds the adviser research
 Initial coverage is documented in `METRIC_COVERAGE.md`; no new metrics are claimed merely
 because the source inputs permit calculation. Pipeline foundation completion requires an
 application consumer retrieving validated reproducible investment-ready analytics.
+
+## Research publication and refresh (2026-11-23)
+
+- Keep calculation code pure and provider independent; preserve Decimal financial inputs
+  and outputs, finite statistical arithmetic, typed unavailable reasons and period metadata.
+- Use same-asset-class synthetic benchmark comparisons with explicit development labels.
+  Twelve unmatched securities remain unavailable for benchmark metrics; no arbitrary fallback.
+- Publish 100 complete profiles with 33 metric records, 22 fundamental availability records
+  and five series kinds per security. Missing gross/net/sector/geographic data stays missing.
+- Freeze published research and source rows with SQL triggers covering inserts, updates,
+  deletes, moves and truncate. Append corrections as new versions. Monotonic latest ordering
+  is (as_of,published_at,id), preventing old same-date retries reversing a correction.
+- Use a separately credentialed SELECT-only database role for the market API and a shared
+  service key only across the API transport network. App code never imports pipeline ORM.
+- Refresh from an explicit folder; dry-run cannot write, optional comparison reads the active
+  source manifest, and full refresh reports changes before accepting/publishing a new version.
+- Verify every published security with an independent 50-digit Decimal oracle and verify
+  the entire universe through the real app HTTP consumer. Keep receipts in each solution's docs.

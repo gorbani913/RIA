@@ -1,43 +1,83 @@
 # Database design
 
-Status: logical design, with initial Alembic migrations and validated synthetic CSV import
-authorized as a limited foundation extension. The tables below describe the complete target
-model, not a claim that all are implemented. `PROGRESS.md` and each solution's migrations
-record actual applied schema/import evidence. Production tenant and research schemas remain pending.
+Status: source-import schema plus the current investment-research extension. Alembic
+owns all tables and schema changes. The research implementation adds nine tables to the
+13 source-import tables. Actual migration/publication evidence is in PROGRESS.md; the
+application business tables described below remain future work.
 
-## Ownership and migrations
+## Ownership, migrations and roles
 
-The pipeline and application own isolated PostgreSQL 17 databases `ria_pipeline` and
-`ria_app`, separate users/credentials, new project/container names and distinct volumes.
-Existing `ria-postgres`, Maestro containers and all prior volumes must remain untouched.
-Alembic revisions
-will be maintained independently under each solution's migration directory. All schema
-changes must pass clean-database upgrades and upgrade-from-previous-version tests.
-Destructive migrations require explicit authorization and a verified recovery plan.
-Production runtime roles cannot run DDL; migrations use separately managed credentials.
+RIA-DataPipeline and RIA-App own isolated PostgreSQL 17 databases `ria_pipeline` and
+`ria_app`, different users/credentials, distinct persistent volumes/networks and unique
+Compose projects. Existing old RIA/Maestro containers and prior volumes remain excluded.
+All schema changes use the owning solution's Alembic revisions and clean/upgrade tests.
+Destructive changes require explicit authorization and a verified recovery plan.
 
-## Pipeline database
+Migration/import/publication credentials belong to controlled operator processes. The
+pipeline HTTP API uses a separate read-only role and URL; it must not own protected tables
+or hold superuser/BYPASSRLS/DDL rights. RIA-App receives the market service URL/key, never
+pipeline DB credentials. App runtime tenant roles and RLS are a later application gate.
 
-| Entity | Keys and constraints | Purpose |
+## Source-import tables
+
+| Table | Keys/invariants | Purpose |
 | --- | --- | --- |
-| `data_sources` | Unique provider/source code | Classification, source, licensing metadata |
-| `securities` | Canonical ID; instrument/currency constraints | Reference identity and lifecycle |
-| `provider_identifiers` | Security FK; effective range; no conflicting mappings | Provider and identifier history |
-| `ingestion_batches` | UUID; input SHA-256; provider/config version; state | Idempotency, retries and provenance |
-| `staged_observations` | Batch/source-row identity | Original parsed values and rejection evidence |
-| `quality_findings` | Batch FK; rule version; severity; source location | Blocking errors and warnings |
-| `daily_prices` | Dataset/security/date; OHLCV validity | Unadjusted prices, separately labeled adjusted fields |
-| `daily_returns` | Dataset/security/date/methodology | Simple/total returns and quality metadata |
-| `corporate_actions` | Source event identity plus revision | Ex-date, type, currency, cash/split conventions |
-| `trading_calendars` / `calendar_sessions` | Calendar/version/date | Versioned synthetic or exchange session definitions |
-| `dataset_versions` | UUID; manifest hash; immutable published payload | Reproduction and correction lineage |
-| `publication_events` | Dataset FK; actor/time/state | Approved publication/revocation history |
+| `ingestion_batches` | SHA-256 contract/manifest identity; synthetic classification | Idempotent accepted source versions |
+| `source_files` | Batch/path; SHA-256, size, row count and schema | Immutable original-file audit evidence |
+| `securities` | Batch/security ID; USD and synthetic constraints | Canonical fictional reference universe |
+| `provider_identifiers` | Batch/security/provider/type/effective start | Dated provider identifiers |
+| `daily_prices` | Batch/security/date; positive OHLC relationships/volume | Unadjusted source OHLCV |
+| `daily_returns` | Batch/security/date; nullable initial return, positive index | Source total returns/methodology/index |
+| `corporate_actions` | Batch/security/ex-date/type; cash/nonnegative/no unsupported split | Source distributions |
+| `fundamentals_monthly` | Batch/security/as-of; exact numeric source values | Generic synthetic expense/AUM/yield/duration |
+| `fund_holdings_sample` | Batch/fund/as-of/fictional constituent | Placeholder source holdings, not client holdings |
+| `source_model_portfolios` | Batch/model/security | Example target allocations, not approved application models |
+| `risk_free_daily` | Batch/date | Synthetic annual effective rate observations |
+| `trading_calendar` | Batch/date; synthetic calendar classification | Derived weekday sessions, not exchange calendar |
+| `quarantine_reports` | UUID, manifest hash, classification, quality report | Rejected-input evidence outside accepted financial rows |
 
-Uniqueness includes dataset/version where revisions are retained. A correction creates
-a new revision and dataset; it does not overwrite published financial evidence. A batch
-identity must include provider/configuration/schema versions as well as bytes so changed
-methodology cannot be mistaken for a duplicate import. Publish only when mandatory
-findings are resolved; preserve rejected batches and observations under the retention policy.
+Source IDs are batch-qualified so a correction creates a new source version without
+rewriting old data. Import contract/schema versions contribute to identity in addition
+to file bytes. Original RIA-Data files are never altered. NUMERIC representability is
+validated before storage; no database rounding silently changes accepted values.
+
+## Research and publication tables
+
+| Table | Keys/invariants | Purpose |
+| --- | --- | --- |
+| `calculation_methodologies` | Version; JSON definition and creation timestamp | Versioned financial conventions/configuration |
+| `research_datasets` | Content-derived ID; source batch/as-of/method/policy/calendar; draft/published status | Complete immutable publication identity and manifest |
+| `research_snapshots` | Dataset/security; typed screening fields and JSON profile | Application-ready security profile/provenance/quality |
+| `research_metrics` | Dataset/security/metric; exact NUMERIC value or explicit reason; period/count/unit | Queryable finite performance/risk/relative results |
+| `research_series` | Dataset/security/kind; dated JSON points | Daily/weekly/monthly/year/rolling history |
+| `research_fundamentals` | Dataset/security/field; numeric/text value, dates, status/reason/source/unit | Effective-dated available and unavailable attributes |
+| `research_benchmark_assignments` | Dataset/security; benchmark ID, policy, dates, rationale/status | Reproducible disclosed development comparisons |
+| `research_aliases` | Alias name to published dataset, timestamp | Atomic nonregressing latest selection |
+| `research_publication_events` | UUID, dataset/action/details/timestamp | Append-only publication/promotion audit history |
+
+Research metrics use unbounded NUMERIC to preserve the calculator's canonical finite
+statistical strings exactly. Available rows have value and no unavailable reason;
+unavailable rows have null value and a reason. No unknown fundamental becomes zero.
+The snapshot carries common classification, source, observation/calculation dates,
+methodology, calendar and policy; attribute-specific dates/source remain available.
+
+Published payloads, their normalized children, referenced methods and raw source versions
+are immutable under database guards. Direct INSERT/UPDATE/DELETE paths must be covered,
+not only service setters. A complete dataset is constructed transactionally, validated,
+then published; partial drafts cannot be read through the API. Latest promotion is atomic
+and cannot regress `(as_of, published_at, version)`. Retrying an old same-as-of version
+cannot replace a newer correction. Historical versions remain addressable after a refresh.
+
+The development benchmark policy matches exact synthetic asset class to existing proxies,
+records its rationale/effective date and labels proxy self-comparisons. Missing mappings
+remain unavailable; these assignments are not approved adviser benchmark governance.
+All 100 securities require contract-shaped snapshots, even when individual fields lack
+provider/history/benchmark coverage. Calculation defects block the publication transaction.
+
+A provider adapter normalizes into this stable publication contract. Current raw tables
+intentionally constrain synthetic content; introducing real sources requires deliberate
+pipeline persistence/schema and licensing work. The application HTTP contract remains
+provider-independent. No real provider, custody data or live trading is enabled here.
 
 ## Application database
 

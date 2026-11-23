@@ -97,3 +97,18 @@ and recovery objectives; firm/client identity provisioning; real market-data lic
 custodian access; report rendering/storage; and independently reviewed regulatory controls
 remain open. None blocks a health-only foundation, but each must be resolved before its
 dependent feature is released.
+
+## Implemented research flow
+
+A selected full CSV snapshot becomes an immutable source batch. The provider input
+boundary loads canonical Decimal observations and reconciles stored prices/actions/returns.
+The pure analytics module produces 33 metric records and five dated series kinds.
+Publication normalizes availability/effective-dated fundamentals and development benchmark
+assignments, atomically freezes all records and their source evidence, then advances a
+nonregressing latest alias. A read-only API role serves only published versions. The app
+consumes those over authenticated HTTP and pins a version for consistent screens/reports.
+The API network does not connect either PostgreSQL service to the other solution.
+
+Real provider introduction changes ingestion/normalization and deliberately migrates
+synthetic-only source constraints; it does not require the app to query different tables
+or know a vendor brand. No production provider adapter/licensing is asserted yet.

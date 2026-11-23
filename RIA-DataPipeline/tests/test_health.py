@@ -15,6 +15,7 @@ def test_liveness_is_explicit_and_exposes_no_database_details() -> None:
         assert client.get("/health/ready").status_code == 404
 
 
-def test_no_business_routes_are_published() -> None:
+def test_research_routes_fail_closed_without_service_key(monkeypatch) -> None:
+    monkeypatch.delenv("RIA_MARKET_DATA_API_KEY", raising=False)
     with TestClient(app) as client:
-        assert client.get("/api/v1/securities").status_code == 404
+        assert client.get("/api/v1/securities").status_code == 503

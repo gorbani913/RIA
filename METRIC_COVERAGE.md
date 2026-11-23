@@ -1,212 +1,150 @@
 # Investment analytics and research coverage
 
-Snapshot: 2026-11-23. This is the initial coverage matrix requested after inspecting
-`RIA-Data`, not a claim of implemented research calculations or APIs. Read exact source
-counts, hashes and validation results in `DATA_INVENTORY.md` and the generated quality report.
-Source inputs are entirely synthetic and cannot establish actual investment performance.
+The research milestone implements calculator, versioned publication and authenticated
+API contracts for application development. This matrix describes coverage and semantics;
+PROGRESS.md records the actual published dataset, counts, deployment and executed tests.
+All current inputs/results are SYNTHETIC_DEVELOPMENT_ONLY. A completed contract contains
+every declared key with a validated value or an explicit unavailable reason, never invented
+fundamentals or substituted zero values.
 
-## Observed inputs and limits
+## Source evidence
 
-The source contains 100 fictional securities (40 ETFs, 30 mutual funds, 20 equities and
-10 benchmark proxies), daily prices/total-return series, cash distributions, identifiers,
-monthly generic fundamentals, sample fund holdings, model weights and daily synthetic
-risk-free rates. Price/return coverage is 2016-11-21 through 2026-11-20 on a synthetic
-weekday calendar; the risk-free file contains 2,610 observations. This is ten calendar
-years minus one day: a strict trailing ten-year anniversary window is unavailable.
-Security inception dates and the initial total-return index of 100 are synthetic.
-Benchmark proxies exist, but no governed security/asset-class/strategy assignments exist.
+The immutable package contains 100 securities: 40 ETFs, 30 mutual funds, 20 equities and 10
+benchmark proxies. There are 261,000 price and 261,000 total-return observations, 4,200
+cash distributions, 8,400 monthly fundamental rows, 700 placeholder fund holdings, 6 model
+allocation rows, 2,610 synthetic risk-free observations and 100 provider identifiers.
+Exact schemas, hashes, missing values and quality findings are in DATA_INVENTORY.md,
+DATA_DICTIONARY.md and RIA-DataPipeline/docs/data-quality.json.
 
-Status legend: **inputs available** means a future independently verified calculation can
-use current source data; **additional data/governance** means required inputs are absent;
-**external provider** means sourced fundamentals/disclosures are required. All research
-metrics, snapshots, screening APIs and frontend workflows below remain implementation work.
-Unavailable data is a coverage limitation; an incorrect implemented result is a defect.
+Daily coverage is 2016-11-21 through 2026-11-20 on a synthetic weekday calendar including
+exchange holidays. Each security has 2,610 prices and 2,609 calculable daily total returns;
+the initial blank return is intentional. Calendar identity and actual periods are exposed.
+The date range lacks a strict trailing ten-year boundary. Source prices, returns, rates,
+fund AUM, expense attributes and holdings are fabricated, not historical market evidence.
 
-## Performance coverage
+## Performance outputs
 
-Let `I(t)` be the validated total-return index and `r(t)` the daily total return.
-Period return is `I(end)/I(start)-1`; daily price return excludes distributions and must
-be labeled separately. Resolve start valuations on or before the boundary using the selected
-calendar, disclose actual dates, and require complete coverage for the declared window.
-
-| Requested metric | Current coverage | Planned convention |
+| Requirement | Contract output | Coverage |
 | --- | --- | --- |
-| Daily return | Inputs available; first daily return blank by design | `(close+cash_distribution)/previous_close-1`; splits require a specified adjustment convention |
-| Weekly return | Inputs available | Compound daily total returns within calendar week; identify partial weeks |
-| Monthly return | Inputs available | Compound daily total returns within calendar month; identify partial months |
-| Month-to-date | Inputs available for a valid as-of | Prior month-end valuation to as-of; disclose first partial period |
-| Quarter-to-date | Inputs available for a valid as-of | Prior quarter-end valuation to as-of |
-| Year-to-date | Inputs available for a valid as-of | Prior year-end valuation to as-of |
-| Trailing 1 month | Inputs available after sufficient history | Calendar-month boundary, actual start/end shown |
-| Trailing 3 months | Inputs available after sufficient history | Calendar-month boundary, actual start/end shown |
-| Trailing 6 months | Inputs available after sufficient history | Calendar-month boundary, actual start/end shown |
-| Trailing 1 year | Inputs available after sufficient history | Calendar-anniversary boundary, actual start/end shown |
-| Trailing 3-year annualized | Inputs available after sufficient history | `(I(end)/I(start))^(1/Y)-1`; disclose year-fraction method |
-| Trailing 5-year annualized | Inputs available after sufficient history | Same; full window required |
-| Trailing 10-year annualized | Insufficient strict trailing history at source end | Unavailable until full anniversary coverage; no relabeling shorter history as ten years |
-| Since inception | Synthetic inception inputs available | Synthetic inception index to as-of; disclose cumulative versus annualized and history limits |
-| Calendar-year returns | Inputs available for full interior years | Full-year returns; 2016 and 2026 are partial coverage |
-| Rolling returns | Inputs available after each window fills | Explicit window, cadence, boundary policy and minimum observations |
-| Cumulative total-return index | Source provided; independently reconcile | `I(t)=I(t-1)*(1+r(t))`, index starts at synthetic 100 |
+| Daily simple price return | `daily_price_return` | Calculated from consecutive unadjusted closes; first observation unavailable |
+| Daily total return | `daily_total_return` | Validated source return including cash distributions; first unavailable |
+| Cumulative total-return index | `total_return_index` | Validated source index, initial 100 |
+| Weekly/monthly returns | `series.weekly`, `series.monthly` | Dated endpoint-index returns with partial-period indicators |
+| MTD/QTD/YTD | `mtd`, `qtd`, `ytd` | Available when prior period-boundary valuation and complete interval exist |
+| Trailing 1/3/6 months | `trailing_1m`, `trailing_3m`, `trailing_6m` | Calendar-month boundaries and actual measurement dates |
+| Trailing 1 year | `trailing_1y` | Full anniversary boundary required |
+| Trailing 3/5 year annualized | `trailing_3y_annualized`, `trailing_5y_annualized` | Full history; ACT/365.25 annualization |
+| Trailing 10 year annualized | `trailing_10y_annualized` | Unavailable at source end: insufficient strict ten-year history |
+| Since-inception | `since_inception_return`, `since_inception_annualized` | Available from stated synthetic inception with complete history |
+| Calendar-year returns | `series.calendar_year` | Full interior years; 2016 and 2026 are partial |
+| Rolling return | `series.rolling[].total_return` | Full 63/126/252-observation windows |
 
-Simple/total-return classification, fees and distribution reinvestment must be explicit.
-Current source series are synthetic security returns; they do not supply client cash flows
-or establish net-of-advisory-fee account performance.
+These are security-level synthetic returns, without client cash flows or advisory fees.
+Total returns and price returns retain separate labels. Historical observations beyond a
+published dataset as-of are excluded even if later data exist in its source batch.
 
-## Risk coverage
+## Risk outputs
 
-Use aligned daily observations, sample statistics (`ddof=1`) and 252-session annualization
-as an initial methodology, while retaining the synthetic calendar identity. Methodology
-versions define window, minimum sample size, frequency and allowed missing-data policy.
-Suggested initial production gate is at least 252 aligned observations for annualized
-risk statistics; shorter research windows need explicit separate definitions. Hand-calculated
-unit fixtures may use fewer points. Undefined denominators return unavailable with a reason.
-
-| Requested metric | Current coverage | Planned formula/convention |
+| Requirement | Contract output | Coverage |
 | --- | --- | --- |
-| Annualized standard deviation | Inputs available | `sample_std(r)*sqrt(252)` |
-| Beta | Additional benchmark assignment | `cov(r,b)/var(b)` on aligned observations; nonzero benchmark variance |
-| R-squared | Additional benchmark assignment | `corr(r,b)^2` for the declared single-factor regression with intercept |
-| Correlation | Inputs available for an explicitly selected pair | Pearson correlation, same dates; reject constant series |
-| Sharpe ratio | Returns and synthetic risk-free inputs available | Mean daily excess return / sample std of daily excess, times `sqrt(252)` |
-| Sortino ratio | Inputs available; target policy needed | Annualized mean excess/target return divided by annualized downside deviation |
-| Downside deviation | Inputs available; target policy needed | `sqrt(mean(min(r-target,0)^2))*sqrt(252)` over all aligned observations |
-| Maximum drawdown | Inputs available | Minimum of `I(t)/running_max(I)-1`, including starting valuation |
-| Historical Value at Risk | Inputs available; confidence/window needed | Fixed empirical loss quantile; explicit confidence, interpolation, horizon and sign |
-| Conditional VaR / Expected Shortfall | Inputs available; tail rule needed | Mean tail loss at selected quantile; specify boundary/tie weighting |
-| Rolling volatility | Inputs available once window fills | Windowed standard deviation with same frequency/minimum rules |
-| Rolling beta | Additional benchmark assignment | Windowed aligned beta; no arbitrary proxy selection |
-| Rolling R-squared | Additional benchmark assignment | Windowed aligned correlation squared; denominator checks |
+| Annualized standard deviation | `volatility` | Complete summary window with minimum 252 returns; sample ddof=1, annualization 252 |
+| Sharpe ratio | `sharpe_ratio` | Aligned synthetic risk-free rates required; zero excess variance unavailable |
+| Sortino ratio | `sortino_ratio` | Daily risk-free downside target; zero downside deviation unavailable |
+| Downside deviation | `downside_deviation` | All-observation denominator, aligned risk-free target |
+| Maximum drawdown | `max_drawdown` | Complete wealth path including starting valuation |
+| Historical VaR | `value_at_risk_95` | One-day 95% linear empirical loss quantile |
+| Conditional VaR/ES | `expected_shortfall_95` | Mean empirical losses>=VaR, ties included |
+| Rolling volatility | `series.rolling[].volatility` | Full 63/126/252-return windows; separate full-window minima |
+| Rolling beta/R-squared | `series.rolling[].beta`, `series.rolling[].r_squared` | Complete aligned benchmark windows required |
 
-Convert the annual effective decimal risk-free observation with `(1+rf_annual)^(1/252)-1`
-only under that documented convention; align by observation date. Never zero-fill missing
-rates. Synthetic rates remain labeled synthetic. Define downside target independently;
-no hidden choice between zero, risk-free and investor target.
+No risk-free zero-fill, missing-session compression or non-finite publication is allowed.
+Zero volatility/tracking error is a valid measured value; a ratio with a zero denominator
+is unavailable with its reason. See RESEARCH_METHODOLOGY.md for exact formulas and oracles.
 
-## Benchmark-relative coverage
+## Benchmark and relative outputs
 
-All requested benchmark-relative outputs need approved effective-dated assignments and
-immutable benchmark/data versions. Existing proxies alone do not authorize comparisons.
-An explicitly labeled analyst-selected comparison may be supported later with its selection
-rationale; it must not become the default governed benchmark silently.
+The development policy `synthetic_asset_class_v1` selects an existing same-asset-class
+proxy, persists rationale/effective dates, and labels self-comparisons. It is not an
+approved advisory benchmark or suitability decision. Matching coverage is 88/100 securities,
+including 10 proxy self-comparisons. Emerging Markets and US Aggregate Bonds each lack a
+same-class proxy for 6 securities; their relative outputs remain unavailable under this policy.
 
-| Requested metric | Current coverage | Planned formula/convention |
+| Requirement | Contract output | Coverage |
 | --- | --- | --- |
-| Jensen's alpha | Benchmark assignment required; risk-free exists synthetic | Regression intercept of `r-rf` on `b-rf`; state annualization convention |
-| Tracking error | Benchmark assignment required | `sample_std(r-b)*sqrt(252)` |
-| Information ratio | Benchmark assignment required | `mean(r-b)/sample_std(r-b)*sqrt(252)` |
-| Excess return | Benchmark assignment required | Explicitly distinguish per-period `r-b` from cumulative return difference |
-| Relative cumulative wealth | Benchmark assignment required | `(I_security/I_security_start)/(I_benchmark/I_benchmark_start)` |
-| Relative maximum drawdown | Benchmark assignment required | Drawdown of relative wealth series, not difference of two maximum drawdowns |
-| Upside capture ratio | Assignment, frequency and aggregation policy required | Ratio of geometric returns for periods where benchmark return >0; disclose annualization |
-| Downside capture ratio | Assignment, frequency and aggregation policy required | Same where benchmark return <0; undefined if no eligible periods/zero denominator |
-| Benchmark correlation | Benchmark assignment required | Pearson on time-aligned observations |
-| Benchmark R-squared | Benchmark assignment required | Squared correlation under declared single-factor definition |
+| Beta | `beta` | Raw-return covariance/benchmark variance; nonzero benchmark variance |
+| R-squared | `r_squared` | Raw-return Pearson correlation squared |
+| Benchmark correlation | `correlation` | Complete aligned dates and nonconstant series |
+| Jensen's alpha | `jensens_alpha` | Daily excess-return regression intercept*252; aligned risk-free required |
+| Tracking error | `tracking_error` | Annualized sample standard deviation of active returns |
+| Information ratio | `information_ratio` | Annualized active mean/standard deviation; proxy self-comparison denominator is zero and unavailable |
+| Excess return | `excess_return` | Difference of cumulative security/benchmark total returns |
+| Relative cumulative wealth | `relative_wealth` | Ratio of normalized cumulative wealth |
+| Relative maximum drawdown | `relative_max_drawdown` | Drawdown of relative wealth, including initial 1 |
+| Upside/downside capture | `upside_capture`, `downside_capture` | Daily benchmark-positive/negative subsets; annualized geometric ratio; no eligible subset/zero denominator unavailable |
 
-Assignments must support security, asset class and investment strategy with explicit
-precedence/effective dates. Changes cannot rewrite historical benchmark assignments.
+Version, benchmark ID, rationale, period, method and observation count accompany outputs.
+Missing benchmark coverage is distinct from a failed calculation and has no arbitrary fallback.
 
-## Fundamentals and expenses coverage
+## Fund fundamentals and exposures
 
-All current attributes are fabricated. Source `expense_ratio_decimal` is generic and
-cannot be relabeled gross or net. Source `yield_percent` does not establish distribution,
-SEC or yield-to-maturity semantics. Observation dates may be stale relative to requested
-as-of; freshness is a separate status, not a reason to fabricate updated attributes.
+Seventy funds have generic synthetic monthly expense/AUM/yield/duration attributes through
+2026-10-31. Select only the latest observation on/before as-of; retain its date/source,
+classification and stale flag (90-day development threshold). Never relabel semantics.
 
-| Requested field | Current coverage / required source |
+| Requested field | Current output availability |
 | --- | --- |
-| Gross expense ratio | Unavailable; external provider/disclosure required |
-| Net expense ratio | Unavailable; external provider/disclosure required |
-| Expense waiver expiration | Unavailable; external provider/disclosure required |
-| Fund assets under management | Synthetic monthly `aum_usd` available; real provider required for sourced research |
-| Fund inception date | Synthetic security inception available; real fund-specific source required |
-| Fund issuer | Unavailable; external provider/disclosure required |
-| Fund category | Unavailable; external taxonomy/provider required; asset class is not fund category |
-| Fund investment objective | Unavailable; external provider/disclosure required |
-| Fund benchmark | Unavailable; provider declaration and governed assignment required |
-| Distribution yield | Unavailable as a defined field; generic synthetic yield is not equivalent |
-| SEC yield | Unavailable; external provider/disclosure and applicable methodology required |
-| Portfolio turnover ratio | Unavailable; external provider/disclosure required |
-| Fund holdings | Synthetic placeholder snapshot available; real dated holdings required for actual look-through |
-| Sector exposure | Unavailable; holdings classifications/provider exposures required |
-| Geographic exposure | Unavailable; holdings classifications/provider exposures required |
-| Asset-class exposure | Security-level synthetic asset class available; portfolio look-through exposures absent |
-| Credit quality | Unavailable; dated ratings/exposure source and taxonomy required |
-| Duration | Generic synthetic monthly `duration_years` available; real type/methodology/source required |
-| Yield to maturity | Unavailable; external provider/disclosure required |
-| Average maturity | Unavailable; external provider/disclosure required |
+| Generic expense ratio | `expense_ratio_decimal`: synthetic fraction available for 70 funds; 0.002 means 0.2% |
+| Gross expense ratio | `gross_expense_ratio`: unavailable; provider/disclosure required |
+| Net expense ratio | `net_expense_ratio`: unavailable; provider/disclosure required |
+| Expense waiver expiration | Unavailable; provider/disclosure required |
+| Fund AUM | `aum_usd`: synthetic fund attribute; never client advisory AUM |
+| Fund inception | Synthetic date available; not independently sourced real fund inception |
+| Issuer/category/investment objective | Unavailable; external provider/taxonomy/disclosure required |
+| Declared fund benchmark | Unavailable; development comparison is not a provider declaration |
+| Distribution/SEC yield | Unavailable as defined fields; generic synthetic yield is not equivalent |
+| Portfolio turnover | Unavailable; provider/disclosure required |
+| Fund holdings | Placeholder source constituents; unavailable as real investment exposures |
+| Sector/geographic exposure | Unavailable; real dated classifications/look-through required |
+| Asset-class look-through exposure | Unavailable; security asset class is not constituent exposure |
+| Credit quality | Unavailable; real dated rating/exposure source required |
+| Duration | Generic synthetic `duration_years` available; actual methodology/type unspecified |
+| Yield to maturity / average maturity | Unavailable; provider/disclosure required |
+| Generic source yield | `synthetic_yield_percent`: available in percentage points; not SEC/distribution/YTM |
 
-Do not infer these fields from price histories or insert synthetic fixtures into sourced
-fundamentals. Additional fundamental-data adapters may be necessary. Alpha Vantage coverage,
-API capabilities, licensing and commercial redistribution rights remain unverified; no
-production dependency is assumed until verified against current official terms and APIs.
+Non-fund applicability has a distinct reason from missing fund-provider coverage. Absent
+fields are represented as unavailable records rather than omitted or filled. Source
+placeholder holdings/model weights are not client positions. Optional fabricated fixtures
+must remain separate from future sourced fundamentals.
 
-## Portfolio-level coverage in RIA-App
+## Application-facing delivery
 
-No actual client positions, cash flows or custody records are supplied by this market-data
-source. Example model weights and placeholder fund holdings are not client account records.
-
-| Requested metric | Additional requirements and planned convention |
+| Capability | Research milestone contract |
 | --- | --- |
-| Portfolio market value | Actual positions/cash, currency and validated as-of prices; Decimal sum of quantity*price plus cash |
-| Asset allocation | Actual position values and classification; explicit cash and unknown buckets |
-| Security concentration | Actual values/ownership; security value divided by scoped portfolio value |
-| Sector exposure | Actual positions plus dated look-through sector data; report coverage/unknown share |
-| Geographic exposure | Actual positions plus dated geographic exposures; report coverage/unknown share |
-| Weighted expense ratio | Applicable dated gross/net ratios and portfolio weight policy; missing expense data never zero |
-| Portfolio return | Account valuation and cash-flow history; explicit time-weighted/money-weighted and fee conventions |
-| Portfolio volatility | Aligned returns/weights or account returns; covariance `sqrt(w' Sigma w)` for declared fixed-weight model |
-| Portfolio beta | Portfolio return history and approved aligned benchmark, or equivalent covariance formulation |
-| Portfolio drawdown | Reproducible portfolio wealth history with flow treatment |
-| Benchmark-relative performance | Approved effective-dated benchmark and aligned portfolio returns |
-| Allocation drift | Actual value weights versus immutable assigned target model |
-| Proposed rebalance trades | Actual positions/cash, valid fresh prices, constraints/costs and adviser approval; recommendation-only |
+| Canonical security/provider identity | Source batch-qualified canonical IDs and effective-dated identifiers |
+| Reproducible snapshots | Dataset/source/as-of/method/policy/calendar identity; immutable publication |
+| Historical analytics | Daily/weekly/monthly/year/rolling series via bounded history API |
+| Search/profile/metrics/fundamentals | Authenticated versioned read-only API; explicit missing fields/provenance |
+| Screening | Numeric filters/sorts for available expense, return, volatility, Sharpe, beta, R-squared, drawdown and AUM |
+| Category screening | Accepted contract field; absent category never satisfies a requested category |
+| Data quality/freshness | Snapshot warnings, coverage, measurement dates and stale fundamentals |
+| Batch/refresh | Controlled operator utility, dry-run validation, append-only versions, idempotency and nonregressing latest |
+| RIA-App integration | Independent HTTP client with version pinning, decimal/provenance validation and bounded transport |
+| Real-data replacement | Stable HTTP/input-provider boundaries; actual provider/licensing/schema work remains required |
 
-## Research model, snapshots, APIs and frontend
+No third solution is introduced. The API is read-only; application service credentials cannot
+publish or update data. The operator utility preserves original files and earlier versions.
+Exact routes, query parameters, response metadata and consumer behavior are in API_CONTRACTS.md.
+Actual migration/publication/HTTP retrieval evidence belongs in PROGRESS.md and test receipts.
 
-Normalize effective-dated security master/classifications, fund profiles/fundamentals,
-expenses, holdings/exposures, prices/returns/actions, benchmark assignments, security and
-rolling analytics, calculation methodologies and dataset versions. Each metric needs value
-or unavailable reason, source/provenance, observation date, calculation date, period,
-methodology version, quality, classification and input dataset version.
+## Application development still requiring client data
 
-Investment-ready snapshots must combine identifiers/classifications, latest validated price
-and observation date, available fundamentals, performance/risk/benchmark outputs, coverage,
-freshness and warnings. Pin all input versions and as-of/methodology in an idempotency key;
-batch and incremental refresh create reproducible versions rather than mutating prior reports.
-This snapshot process is pending implementation.
+The research dataset supplies security analytics, not actual client portfolios. Account market
+value/allocation/concentration/drift need actual or separately labeled synthetic account
+positions and cash. Portfolio return needs valuations/flows/fees; covariance-based portfolio
+risk needs aligned return series and portfolio weights. Missing expense/exposure coverage
+must remain explicit in weighted statistics, never zero. Proposed trades require account
+holdings/cash, constraints, validated fresh prices and adviser approval; recommendation-only.
 
-| Requested research API | Status and acceptance dependency |
-| --- | --- |
-| Security search | Pending versioned API; filters and bounded pagination |
-| Security profiles | Pending effective-dated profile and provenance |
-| Security performance | Pending validated performance engine and periods |
-| Risk metrics | Pending independently tested risk engine and availability reasons |
-| Benchmark comparisons | Pending governed assignments and versioned aligned comparisons |
-| Fund fundamentals | Pending normalized source fields, dates and missing/stale coverage |
-| Investment screening | Pending snapshot-backed allowlisted filtering/sorting; unavailable handling explicit |
-| Historical analytics | Pending immutable snapshots and methodology history |
-| Data-quality indicators | Pending API exposure of validation, freshness and coverage |
-
-Screening must support available asset class, fund category, expense ratio, historical return,
-volatility, Sharpe, beta, R-squared, drawdown and AUM. Fund category and defined gross/net
-expense fields currently lack coverage; unavailable metrics cannot satisfy numeric filters.
-Sorting must use decimal/statistical types and explicit null ordering, not string ordering.
-
-The RIA-App research interface remains pending: search, profiles, side-by-side comparisons,
-historical performance, risk, benchmarks, screening, expenses/fundamentals and adding securities
-to models. Every displayed metric must show period/effective date/freshness, and all screens
-must connect to working APIs with tenant authorization for model changes.
-
-## Completion and verification gates
-
-Implement in order: ingestion/validation; canonical master; price/total-return preparation;
-performance; risk; benchmark comparisons; fundamentals/provider interfaces; snapshots;
-research/screening APIs; application research interface. The DataPipeline foundation is
-not complete until RIA-App can retrieve validated reproducible investment-ready analytics.
-
-Require hand-calculated fixtures and independent verification for every core metric. Test
-missing observations, short histories, zero volatility, negative returns, misaligned
-benchmarks, corporate actions, non-trading days, corrections, stale fundamentals and
-unsupported metrics. Invalid/undefined/insufficient metrics return explicit reasons, never
-zero. Distinguish absent source coverage from calculation defects in reports and API status.
+The adviser research frontend and model-edit workflows require the subsequent authenticated
+application foundation. No tenant/client authorization, live custody synchronization, trading,
+actual investment performance or regulatory certification is implied by research readiness.

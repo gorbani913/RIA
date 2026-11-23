@@ -1,9 +1,9 @@
 # Repository instructions
 
-Build only the current milestone. Phase 0 establishes a verified foundation;
-business features begin in Phase 1. The user extended Phase 0 to include clean
-PostgreSQL 17 infrastructure, Alembic migrations, synthetic import, and independent
-database tests. Read PROGRESS.md and DEVELOPMENT_PLAN.md first.
+Build only the user-authorized milestone. Phase 0 was merged in PR #1. The current
+milestone completes synthetic investment research, immutable publication, authenticated
+read-only APIs, the independent application HTTP consumer, and safe dataset refresh.
+Read PROGRESS.md, RESEARCH_METHODOLOGY.md and DEVELOPMENT_PLAN.md first.
 
 ## Boundaries and financial rules
 

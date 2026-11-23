@@ -1,0 +1,69 @@
+{
+  "as_of": "2026-11-20",
+  "benchmark_policy_version": "synthetic_asset_class_v1",
+  "classification": "SYNTHETIC_DEVELOPMENT_ONLY",
+  "coverage_limits": [
+    "All source data fabricated",
+    "No strict trailing ten-year window",
+    "12 securities have no same-class benchmark",
+    "Generic synthetic expenses only for 70 funds",
+    "Gross/net expenses and sourced look-through exposures unavailable"
+  ],
+  "dataset_version": "1530d7e183e9280c159e6367c8eb827d6cc98215f94bd90b529bd9613b3348c6",
+  "fundamental_fields_per_security": 22,
+  "independent_oracle": {
+    "absolute_tolerance": "0.00000000001",
+    "arithmetic": "Decimal precision 50, centered sample moments",
+    "comparisons": {
+      "beta": 88,
+      "jensens_alpha": 88,
+      "r_squared": 88,
+      "sharpe_ratio": 100,
+      "volatility": 100
+    },
+    "maximum_absolute_errors": {
+      "beta": "5.6314983976587541332477610160954279E-16",
+      "jensens_alpha": "3.4662861315813336275876451572810688E-16",
+      "r_squared": "5.6729440716766909172764503613735575E-16",
+      "sharpe_ratio": "4.9103057416410249854157994424061704E-16",
+      "volatility": "5.0658547527354041097604035154794647E-16"
+    }
+  },
+  "methodology_version": "security_research_v1",
+  "metric_availability": {
+    "available": 3058,
+    "unavailable": 242
+  },
+  "metrics_per_security": 33,
+  "sample": {
+    "expense_ratio_decimal": {
+      "calculated_at": "2026-11-23T10:22:58.906306+00:00",
+      "classification": "SYNTHETIC_DEVELOPMENT_ONLY",
+      "dataset_version": "1530d7e183e9280c159e6367c8eb827d6cc98215f94bd90b529bd9613b3348c6",
+      "effective_from": "2026-10-31",
+      "effective_to": null,
+      "methodology_version": "security_research_v1",
+      "observation_date": "2026-10-31",
+      "reason": null,
+      "source": "SYNTHETIC",
+      "source_batch_id": "797d12b4f061edec02bf5b7bf269790b05a79e2ee60496874204f9cfdbb747f5",
+      "stale": false,
+      "status": "available",
+      "unit": "fraction",
+      "value": "0.00070000000000"
+    },
+    "metrics": {
+      "beta": "0.829057280214978",
+      "jensens_alpha": "0.00313874633300444",
+      "r_squared": "0.688379262521305",
+      "sharpe_ratio": "-0.300802379415532",
+      "volatility": "0.154856409427845"
+    },
+    "security_id": "SEC00001",
+    "symbol": "SYNETF001"
+  },
+  "security_count": 100,
+  "series_kinds_per_security": 5,
+  "source_batch_id": "797d12b4f061edec02bf5b7bf269790b05a79e2ee60496874204f9cfdbb747f5",
+  "status": "verified"
+}

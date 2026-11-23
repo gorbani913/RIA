@@ -1,0 +1,950 @@
+{
+  "calendar": {
+    "classification": "synthetic_weekday_calendar_not_exchange_sessions",
+    "expected_weekdays": 2610,
+    "maximum": "2026-11-20",
+    "minimum": "2016-11-21",
+    "observed_sessions": 2610,
+    "per_security": {
+      "SEC00001": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00002": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00003": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00004": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00005": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00006": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00007": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00008": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00009": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00010": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00011": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00012": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00013": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00014": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00015": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00016": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00017": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00018": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00019": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00020": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00021": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00022": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00023": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00024": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00025": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00026": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00027": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00028": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00029": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00030": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00031": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00032": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00033": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00034": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00035": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00036": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00037": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00038": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00039": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00040": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00041": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00042": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00043": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00044": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00045": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00046": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00047": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00048": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00049": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00050": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00051": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00052": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00053": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00054": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00055": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00056": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00057": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00058": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00059": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00060": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00061": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00062": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00063": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00064": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00065": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00066": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00067": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00068": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00069": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00070": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00071": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00072": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00073": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00074": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00075": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00076": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00077": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00078": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00079": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00080": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00081": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00082": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00083": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00084": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00085": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00086": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00087": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00088": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00089": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00090": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00091": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00092": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00093": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00094": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00095": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00096": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00097": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00098": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00099": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      },
+      "SEC00100": {
+        "missing_weekdays": 0,
+        "non_weekdays": 0,
+        "observations": 2610
+      }
+    }
+  },
+  "classification": "SYNTHETIC_DEVELOPMENT_ONLY",
+  "error_count": 0,
+  "files": {
+    "README.md": {
+      "bytes": 2977,
+      "classification": "source documentation",
+      "sha256": "879a8d13754b881148678405c0dddcf1167fe51b9a233e9b37092dd5f792a4f1"
+    },
+    "corporate_actions.csv": {
+      "bytes": 239020,
+      "categories": {
+        "action_type": {
+          "CASH_DISTRIBUTION": 4200
+        },
+        "currency": {
+          "USD": 4200
+        }
+      },
+      "columns": [
+        "security_id",
+        "ex_date",
+        "action_type",
+        "cash_amount_per_share",
+        "currency",
+        "split_ratio"
+      ],
+      "date_coverage": {
+        "ex_date": {
+          "maximum": "2026-09-15",
+          "minimum": "2016-12-15",
+          "unique": 80
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "action_type": 0,
+        "cash_amount_per_share": 0,
+        "currency": 0,
+        "ex_date": 0,
+        "security_id": 0,
+        "split_ratio": 0
+      },
+      "rows": 4200,
+      "sha256": "d69668a48f7e1cba8b9aeed14e93a5171c4f8bab50db41ed7a263765aa0182cb"
+    },
+    "daily_prices.csv": {
+      "bytes": 21422570,
+      "categories": {
+        "currency": {
+          "USD": 261000
+        },
+        "source": {
+          "SYNTHETIC": 261000
+        }
+      },
+      "columns": [
+        "security_id",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "currency",
+        "source"
+      ],
+      "date_coverage": {
+        "date": {
+          "maximum": "2026-11-20",
+          "minimum": "2016-11-21",
+          "unique": 2610
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "close": 0,
+        "currency": 0,
+        "date": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "security_id": 0,
+        "source": 0,
+        "volume": 0
+      },
+      "rows": 261000,
+      "sha256": "558b98f3e5a7fc60f0c59416c22936db3a1a3cafcdfc6d4f170b53e78beb9ce5"
+    },
+    "daily_total_returns.csv": {
+      "bytes": 18697355,
+      "categories": {
+        "methodology": {
+          "synthetic_total_return_v1": 261000
+        }
+      },
+      "columns": [
+        "security_id",
+        "date",
+        "daily_total_return",
+        "total_return_index",
+        "methodology"
+      ],
+      "date_coverage": {
+        "date": {
+          "maximum": "2026-11-20",
+          "minimum": "2016-11-21",
+          "unique": 2610
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "daily_total_return": 100,
+        "date": 0,
+        "methodology": 0,
+        "security_id": 0,
+        "total_return_index": 0
+      },
+      "rows": 261000,
+      "sha256": "d150ca09bf503854ed4e1eb9584c03d80d1baeffeb7ec7f888e587ef4a557433"
+    },
+    "fund_holdings_sample.csv": {
+      "bytes": 30845,
+      "columns": [
+        "security_id",
+        "as_of_date",
+        "constituent_id",
+        "weight"
+      ],
+      "date_coverage": {
+        "as_of_date": {
+          "maximum": "2026-10-30",
+          "minimum": "2026-10-30",
+          "unique": 1
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "as_of_date": 0,
+        "constituent_id": 0,
+        "security_id": 0,
+        "weight": 0
+      },
+      "rows": 700,
+      "sha256": "94300fb923b5b51af3e872d19e84ee043a46e382ebfd597a3e2d711c6e059f54",
+      "weight_sums": {
+        "SEC00001|2026-10-30": "1.0000000000",
+        "SEC00002|2026-10-30": "1.0000000000",
+        "SEC00003|2026-10-30": "1.0000000000",
+        "SEC00004|2026-10-30": "1.0000000000",
+        "SEC00005|2026-10-30": "1.0000000000",
+        "SEC00006|2026-10-30": "1.0000000000",
+        "SEC00007|2026-10-30": "1.0000000000",
+        "SEC00008|2026-10-30": "1.0000000000",
+        "SEC00009|2026-10-30": "1.0000000000",
+        "SEC00010|2026-10-30": "1.0000000000",
+        "SEC00011|2026-10-30": "1.0000000000",
+        "SEC00012|2026-10-30": "1.0000000000",
+        "SEC00013|2026-10-30": "1.0000000000",
+        "SEC00014|2026-10-30": "1.0000000000",
+        "SEC00015|2026-10-30": "1.0000000000",
+        "SEC00016|2026-10-30": "1.0000000000",
+        "SEC00017|2026-10-30": "1.0000000000",
+        "SEC00018|2026-10-30": "1.0000000000",
+        "SEC00019|2026-10-30": "1.0000000000",
+        "SEC00020|2026-10-30": "1.0000000000",
+        "SEC00021|2026-10-30": "1.0000000000",
+        "SEC00022|2026-10-30": "1.0000000000",
+        "SEC00023|2026-10-30": "1.0000000000",
+        "SEC00024|2026-10-30": "1.0000000000",
+        "SEC00025|2026-10-30": "1.0000000000",
+        "SEC00026|2026-10-30": "1.0000000000",
+        "SEC00027|2026-10-30": "1.0000000000",
+        "SEC00028|2026-10-30": "1.0000000000",
+        "SEC00029|2026-10-30": "1.0000000000",
+        "SEC00030|2026-10-30": "1.0000000000",
+        "SEC00031|2026-10-30": "1.0000000000",
+        "SEC00032|2026-10-30": "1.0000000000",
+        "SEC00033|2026-10-30": "1.0000000000",
+        "SEC00034|2026-10-30": "1.0000000000",
+        "SEC00035|2026-10-30": "1.0000000000",
+        "SEC00036|2026-10-30": "1.0000000000",
+        "SEC00037|2026-10-30": "1.0000000000",
+        "SEC00038|2026-10-30": "1.0000000000",
+        "SEC00039|2026-10-30": "1.0000000000",
+        "SEC00040|2026-10-30": "1.0000000000",
+        "SEC00041|2026-10-30": "1.0000000000",
+        "SEC00042|2026-10-30": "1.0000000000",
+        "SEC00043|2026-10-30": "1.0000000000",
+        "SEC00044|2026-10-30": "1.0000000000",
+        "SEC00045|2026-10-30": "1.0000000000",
+        "SEC00046|2026-10-30": "1.0000000000",
+        "SEC00047|2026-10-30": "1.0000000000",
+        "SEC00048|2026-10-30": "1.0000000000",
+        "SEC00049|2026-10-30": "1.0000000000",
+        "SEC00050|2026-10-30": "1.0000000000",
+        "SEC00051|2026-10-30": "1.0000000000",
+        "SEC00052|2026-10-30": "1.0000000000",
+        "SEC00053|2026-10-30": "1.0000000000",
+        "SEC00054|2026-10-30": "1.0000000000",
+        "SEC00055|2026-10-30": "1.0000000000",
+        "SEC00056|2026-10-30": "1.0000000000",
+        "SEC00057|2026-10-30": "1.0000000000",
+        "SEC00058|2026-10-30": "1.0000000000",
+        "SEC00059|2026-10-30": "1.0000000000",
+        "SEC00060|2026-10-30": "1.0000000000",
+        "SEC00061|2026-10-30": "1.0000000000",
+        "SEC00062|2026-10-30": "1.0000000000",
+        "SEC00063|2026-10-30": "1.0000000000",
+        "SEC00064|2026-10-30": "1.0000000000",
+        "SEC00065|2026-10-30": "1.0000000000",
+        "SEC00066|2026-10-30": "1.0000000000",
+        "SEC00067|2026-10-30": "1.0000000000",
+        "SEC00068|2026-10-30": "1.0000000000",
+        "SEC00069|2026-10-30": "1.0000000000",
+        "SEC00070|2026-10-30": "1.0000000000"
+      }
+    },
+    "fundamentals_monthly.csv": {
+      "bytes": 536254,
+      "categories": {
+        "asset_class": {
+          "Balanced": 600,
+          "Emerging Markets": 720,
+          "Gold": 600,
+          "High Yield Bonds": 720,
+          "Inflation Protected Bonds": 720,
+          "International Developed": 720,
+          "Long Treasury": 720,
+          "Real Estate": 720,
+          "US Aggregate Bonds": 720,
+          "US Large Equity": 720,
+          "US Mid Equity": 720,
+          "US Small Equity": 720
+        }
+      },
+      "columns": [
+        "security_id",
+        "as_of_date",
+        "expense_ratio_decimal",
+        "aum_usd",
+        "asset_class",
+        "yield_percent",
+        "duration_years"
+      ],
+      "date_coverage": {
+        "as_of_date": {
+          "maximum": "2026-10-31",
+          "minimum": "2016-11-30",
+          "unique": 120
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "as_of_date": 0,
+        "asset_class": 0,
+        "aum_usd": 0,
+        "duration_years": 0,
+        "expense_ratio_decimal": 0,
+        "security_id": 0,
+        "yield_percent": 0
+      },
+      "rows": 8400,
+      "sha256": "4f3a8000d920e94329a58deaf849362575b6d9fa175575bae00a3b5631e958a5"
+    },
+    "model_portfolios.csv": {
+      "bytes": 201,
+      "columns": [
+        "portfolio_id",
+        "security_id",
+        "target_weight"
+      ],
+      "date_coverage": {},
+      "duplicate_keys": 0,
+      "missing_values": {
+        "portfolio_id": 0,
+        "security_id": 0,
+        "target_weight": 0
+      },
+      "rows": 6,
+      "sha256": "0485a077ee2631ef677c562a7788e969e7b12f708965efc4b2e3b78c06bc50f0",
+      "weight_sums": {
+        "MODEL_BALANCED": "1.0",
+        "MODEL_GROWTH": "1.0"
+      }
+    },
+    "risk_free_daily.csv": {
+      "bytes": 83283,
+      "categories": {
+        "source": {
+          "SYNTHETIC": 2610
+        }
+      },
+      "columns": [
+        "date",
+        "annualized_risk_free_rate_decimal",
+        "source"
+      ],
+      "date_coverage": {
+        "date": {
+          "maximum": "2026-11-20",
+          "minimum": "2016-11-21",
+          "unique": 2610
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "annualized_risk_free_rate_decimal": 0,
+        "date": 0,
+        "source": 0
+      },
+      "rows": 2610,
+      "sha256": "39e0974cc31ddca8edc3b87ed22b914524b13a0939f5a427fd7e7ca7ee6de0af"
+    },
+    "securities.csv": {
+      "bytes": 11242,
+      "categories": {
+        "asset_class": {
+          "Balanced": 6,
+          "Emerging Markets": 6,
+          "Gold": 6,
+          "High Yield Bonds": 7,
+          "Inflation Protected Bonds": 7,
+          "International Developed": 12,
+          "Long Treasury": 7,
+          "Real Estate": 7,
+          "US Aggregate Bonds": 6,
+          "US Large Equity": 12,
+          "US Mid Equity": 12,
+          "US Small Equity": 12
+        },
+        "currency": {
+          "USD": 100
+        },
+        "is_synthetic": {
+          "True": 100
+        },
+        "security_type": {
+          "Benchmark Proxy": 10,
+          "ETF": 40,
+          "Equity": 20,
+          "Mutual Fund": 30
+        }
+      },
+      "columns": [
+        "security_id",
+        "symbol",
+        "name",
+        "security_type",
+        "asset_class",
+        "currency",
+        "inception_date",
+        "exchange",
+        "is_synthetic"
+      ],
+      "date_coverage": {
+        "inception_date": {
+          "maximum": "2016-11-21",
+          "minimum": "2016-11-21",
+          "unique": 1
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "asset_class": 0,
+        "currency": 0,
+        "exchange": 0,
+        "inception_date": 0,
+        "is_synthetic": 0,
+        "name": 0,
+        "security_id": 0,
+        "security_type": 0,
+        "symbol": 0
+      },
+      "rows": 100,
+      "sha256": "9af5efd5d59eb6b39a4459a14ade452cbeea49ea86b8304df480dcc625eca3e4"
+    },
+    "security_identifiers.csv": {
+      "bytes": 4828,
+      "categories": {
+        "provider": {
+          "SYNTHETIC": 100
+        }
+      },
+      "columns": [
+        "security_id",
+        "provider",
+        "identifier_type",
+        "identifier",
+        "valid_from",
+        "valid_to"
+      ],
+      "date_coverage": {
+        "valid_from": {
+          "maximum": "2016-11-21",
+          "minimum": "2016-11-21",
+          "unique": 1
+        }
+      },
+      "duplicate_keys": 0,
+      "missing_values": {
+        "identifier": 0,
+        "identifier_type": 0,
+        "provider": 0,
+        "security_id": 0,
+        "valid_from": 0,
+        "valid_to": 100
+      },
+      "rows": 100,
+      "sha256": "1d34af4aeefa8270df5bfcf69d5a7afb21ff6350f6cf6f845d65d05bba10ed1a"
+    },
+    "starter_analytics.py": {
+      "bytes": 2089,
+      "classification": "unexecuted source code",
+      "sha256": "a164f6f6da1d4462643e35e8af040c83b69ff55c463c507fe1dd873d4ece4532"
+    }
+  },
+  "findings": [],
+  "limitations": [
+    "All prices, rates, performance, fund AUM, holdings, and benchmarks are fabricated.",
+    "Monday-Friday calendar includes exchange holidays; not an exchange trading calendar.",
+    "No split examples; split_ratio other than 1 is rejected rather than inferred.",
+    "Constituent IDs are fictional placeholders outside the security master.",
+    "Source model weights are examples; no actual client accounts or holdings exist.",
+    "Validation findings are evidence, not data publication approval; no files are repaired."
+  ],
+  "reconciliation": {
+    "arithmetic": "Python Decimal, default precision 28; no binary floats",
+    "compared_return_observations": 260900,
+    "expected_initial_blank_returns": 100,
+    "holding_weight_absolute_tolerance": "1E-9",
+    "index_absolute_tolerance": "0.000001",
+    "maximum_index_absolute_error": "2.7444950508E-8",
+    "maximum_return_absolute_error": "8.0784449389846249883E-8",
+    "method": "(close[t] + distribution[t]) / close[t-1] - 1; no splits",
+    "model_weight_absolute_tolerance": "0",
+    "return_absolute_tolerance": "0.000001"
+  },
+  "report_schema_version": "1.0.0",
+  "warning_count": 0
+}

@@ -1,0 +1,101 @@
+security_id,symbol,name,security_type,asset_class,currency,inception_date,exchange,is_synthetic
+SEC00001,SYNETF001,Synthetic US Large Equity ETF 001,ETF,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00002,SYNETF002,Synthetic US Mid Equity ETF 002,ETF,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00003,SYNETF003,Synthetic US Small Equity ETF 003,ETF,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00004,SYNETF004,Synthetic International Developed ETF 004,ETF,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00005,SYNETF005,Synthetic Emerging Markets ETF 005,ETF,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00006,SYNETF006,Synthetic US Aggregate Bonds ETF 006,ETF,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00007,SYNETF007,Synthetic Long Treasury ETF 007,ETF,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00008,SYNETF008,Synthetic Inflation Protected Bonds ETF 008,ETF,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00009,SYNETF009,Synthetic High Yield Bonds ETF 009,ETF,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00010,SYNETF010,Synthetic Real Estate ETF 010,ETF,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00011,SYNETF011,Synthetic Gold ETF 011,ETF,Gold,USD,2016-11-21,SIMULATED,True
+SEC00012,SYNETF012,Synthetic Balanced ETF 012,ETF,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00013,SYNETF013,Synthetic US Large Equity ETF 013,ETF,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00014,SYNETF014,Synthetic US Mid Equity ETF 014,ETF,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00015,SYNETF015,Synthetic US Small Equity ETF 015,ETF,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00016,SYNETF016,Synthetic International Developed ETF 016,ETF,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00017,SYNETF017,Synthetic Emerging Markets ETF 017,ETF,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00018,SYNETF018,Synthetic US Aggregate Bonds ETF 018,ETF,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00019,SYNETF019,Synthetic Long Treasury ETF 019,ETF,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00020,SYNETF020,Synthetic Inflation Protected Bonds ETF 020,ETF,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00021,SYNETF021,Synthetic High Yield Bonds ETF 021,ETF,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00022,SYNETF022,Synthetic Real Estate ETF 022,ETF,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00023,SYNETF023,Synthetic Gold ETF 023,ETF,Gold,USD,2016-11-21,SIMULATED,True
+SEC00024,SYNETF024,Synthetic Balanced ETF 024,ETF,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00025,SYNETF025,Synthetic US Large Equity ETF 025,ETF,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00026,SYNETF026,Synthetic US Mid Equity ETF 026,ETF,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00027,SYNETF027,Synthetic US Small Equity ETF 027,ETF,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00028,SYNETF028,Synthetic International Developed ETF 028,ETF,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00029,SYNETF029,Synthetic Emerging Markets ETF 029,ETF,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00030,SYNETF030,Synthetic US Aggregate Bonds ETF 030,ETF,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00031,SYNETF031,Synthetic Long Treasury ETF 031,ETF,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00032,SYNETF032,Synthetic Inflation Protected Bonds ETF 032,ETF,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00033,SYNETF033,Synthetic High Yield Bonds ETF 033,ETF,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00034,SYNETF034,Synthetic Real Estate ETF 034,ETF,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00035,SYNETF035,Synthetic Gold ETF 035,ETF,Gold,USD,2016-11-21,SIMULATED,True
+SEC00036,SYNETF036,Synthetic Balanced ETF 036,ETF,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00037,SYNETF037,Synthetic US Large Equity ETF 037,ETF,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00038,SYNETF038,Synthetic US Mid Equity ETF 038,ETF,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00039,SYNETF039,Synthetic US Small Equity ETF 039,ETF,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00040,SYNETF040,Synthetic International Developed ETF 040,ETF,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00041,SYNMF041,Synthetic Emerging Markets Mutual Fund 041,Mutual Fund,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00042,SYNMF042,Synthetic US Aggregate Bonds Mutual Fund 042,Mutual Fund,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00043,SYNMF043,Synthetic Long Treasury Mutual Fund 043,Mutual Fund,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00044,SYNMF044,Synthetic Inflation Protected Bonds Mutual Fund 044,Mutual Fund,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00045,SYNMF045,Synthetic High Yield Bonds Mutual Fund 045,Mutual Fund,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00046,SYNMF046,Synthetic Real Estate Mutual Fund 046,Mutual Fund,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00047,SYNMF047,Synthetic Gold Mutual Fund 047,Mutual Fund,Gold,USD,2016-11-21,SIMULATED,True
+SEC00048,SYNMF048,Synthetic Balanced Mutual Fund 048,Mutual Fund,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00049,SYNMF049,Synthetic US Large Equity Mutual Fund 049,Mutual Fund,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00050,SYNMF050,Synthetic US Mid Equity Mutual Fund 050,Mutual Fund,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00051,SYNMF051,Synthetic US Small Equity Mutual Fund 051,Mutual Fund,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00052,SYNMF052,Synthetic International Developed Mutual Fund 052,Mutual Fund,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00053,SYNMF053,Synthetic Emerging Markets Mutual Fund 053,Mutual Fund,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00054,SYNMF054,Synthetic US Aggregate Bonds Mutual Fund 054,Mutual Fund,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00055,SYNMF055,Synthetic Long Treasury Mutual Fund 055,Mutual Fund,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00056,SYNMF056,Synthetic Inflation Protected Bonds Mutual Fund 056,Mutual Fund,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00057,SYNMF057,Synthetic High Yield Bonds Mutual Fund 057,Mutual Fund,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00058,SYNMF058,Synthetic Real Estate Mutual Fund 058,Mutual Fund,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00059,SYNMF059,Synthetic Gold Mutual Fund 059,Mutual Fund,Gold,USD,2016-11-21,SIMULATED,True
+SEC00060,SYNMF060,Synthetic Balanced Mutual Fund 060,Mutual Fund,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00061,SYNMF061,Synthetic US Large Equity Mutual Fund 061,Mutual Fund,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00062,SYNMF062,Synthetic US Mid Equity Mutual Fund 062,Mutual Fund,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00063,SYNMF063,Synthetic US Small Equity Mutual Fund 063,Mutual Fund,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00064,SYNMF064,Synthetic International Developed Mutual Fund 064,Mutual Fund,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00065,SYNMF065,Synthetic Emerging Markets Mutual Fund 065,Mutual Fund,Emerging Markets,USD,2016-11-21,SIMULATED,True
+SEC00066,SYNMF066,Synthetic US Aggregate Bonds Mutual Fund 066,Mutual Fund,US Aggregate Bonds,USD,2016-11-21,SIMULATED,True
+SEC00067,SYNMF067,Synthetic Long Treasury Mutual Fund 067,Mutual Fund,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00068,SYNMF068,Synthetic Inflation Protected Bonds Mutual Fund 068,Mutual Fund,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00069,SYNMF069,Synthetic High Yield Bonds Mutual Fund 069,Mutual Fund,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00070,SYNMF070,Synthetic Real Estate Mutual Fund 070,Mutual Fund,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00071,SYNSTK071,Synthetic US Small Equity Equity 071,Equity,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00072,SYNSTK072,Synthetic International Developed Equity 072,Equity,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00073,SYNSTK073,Synthetic US Large Equity Equity 073,Equity,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00074,SYNSTK074,Synthetic US Mid Equity Equity 074,Equity,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00075,SYNSTK075,Synthetic US Small Equity Equity 075,Equity,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00076,SYNSTK076,Synthetic International Developed Equity 076,Equity,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00077,SYNSTK077,Synthetic US Large Equity Equity 077,Equity,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00078,SYNSTK078,Synthetic US Mid Equity Equity 078,Equity,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00079,SYNSTK079,Synthetic US Small Equity Equity 079,Equity,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00080,SYNSTK080,Synthetic International Developed Equity 080,Equity,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00081,SYNSTK081,Synthetic US Large Equity Equity 081,Equity,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00082,SYNSTK082,Synthetic US Mid Equity Equity 082,Equity,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00083,SYNSTK083,Synthetic US Small Equity Equity 083,Equity,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00084,SYNSTK084,Synthetic International Developed Equity 084,Equity,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00085,SYNSTK085,Synthetic US Large Equity Equity 085,Equity,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00086,SYNSTK086,Synthetic US Mid Equity Equity 086,Equity,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00087,SYNSTK087,Synthetic US Small Equity Equity 087,Equity,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00088,SYNSTK088,Synthetic International Developed Equity 088,Equity,International Developed,USD,2016-11-21,SIMULATED,True
+SEC00089,SYNSTK089,Synthetic US Large Equity Equity 089,Equity,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00090,SYNSTK090,Synthetic US Mid Equity Equity 090,Equity,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00091,SYNBM091,Synthetic Long Treasury Benchmark Proxy 091,Benchmark Proxy,Long Treasury,USD,2016-11-21,SIMULATED,True
+SEC00092,SYNBM092,Synthetic Inflation Protected Bonds Benchmark Proxy 092,Benchmark Proxy,Inflation Protected Bonds,USD,2016-11-21,SIMULATED,True
+SEC00093,SYNBM093,Synthetic High Yield Bonds Benchmark Proxy 093,Benchmark Proxy,High Yield Bonds,USD,2016-11-21,SIMULATED,True
+SEC00094,SYNBM094,Synthetic Real Estate Benchmark Proxy 094,Benchmark Proxy,Real Estate,USD,2016-11-21,SIMULATED,True
+SEC00095,SYNBM095,Synthetic Gold Benchmark Proxy 095,Benchmark Proxy,Gold,USD,2016-11-21,SIMULATED,True
+SEC00096,SYNBM096,Synthetic Balanced Benchmark Proxy 096,Benchmark Proxy,Balanced,USD,2016-11-21,SIMULATED,True
+SEC00097,SYNBM097,Synthetic US Large Equity Benchmark Proxy 097,Benchmark Proxy,US Large Equity,USD,2016-11-21,SIMULATED,True
+SEC00098,SYNBM098,Synthetic US Mid Equity Benchmark Proxy 098,Benchmark Proxy,US Mid Equity,USD,2016-11-21,SIMULATED,True
+SEC00099,SYNBM099,Synthetic US Small Equity Benchmark Proxy 099,Benchmark Proxy,US Small Equity,USD,2016-11-21,SIMULATED,True
+SEC00100,SYNBM100,Synthetic International Developed Benchmark Proxy 100,Benchmark Proxy,International Developed,USD,2016-11-21,SIMULATED,True

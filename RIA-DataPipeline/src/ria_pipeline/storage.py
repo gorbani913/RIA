@@ -1,0 +1,216 @@
+"""Pipeline-owned PostgreSQL tables; schema changes are applied by Alembic only."""
+
+from sqlalchemy import (
+    CheckConstraint,
+    Column,
+    Date,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Integer,
+    MetaData,
+    Numeric,
+    String,
+    Table,
+    Text,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+
+metadata = MetaData()
+MONEY = Numeric(30, 10)
+RATE = Numeric(24, 14)
+
+batches = Table(
+    "ingestion_batches",
+    metadata,
+    Column("id", String(64), primary_key=True),
+    Column("classification", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("manifest", JSONB, nullable=False),
+    Column("row_counts", JSONB, nullable=False),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
+    ),
+    CheckConstraint("classification = 'SYNTHETIC_DEVELOPMENT_ONLY'"),
+    CheckConstraint("source = 'SYNTHETIC'"),
+    CheckConstraint("status = 'validated_import_not_published'"),
+)
+quarantine = Table(
+    "quarantine_reports",
+    metadata,
+    Column("id", UUID(as_uuid=True), primary_key=True),
+    Column("manifest_hash", String(64), nullable=False),
+    Column("classification", Text, nullable=False),
+    Column("report", JSONB, nullable=False),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
+    ),
+    CheckConstraint("classification = 'SYNTHETIC_DEVELOPMENT_ONLY'"),
+)
+
+
+def batch_column() -> Column[str]:
+    return Column("batch_id", String(64), ForeignKey("ingestion_batches.id"), primary_key=True)
+
+
+def security_columns() -> list[Column[str]]:
+    return [batch_column(), Column("security_id", Text, primary_key=True)]
+
+
+def security_fk() -> ForeignKeyConstraint:
+    return ForeignKeyConstraint(
+        ["batch_id", "security_id"], ["securities.batch_id", "securities.security_id"]
+    )
+
+
+securities = Table(
+    "securities",
+    metadata,
+    *security_columns(),
+    Column("symbol", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("security_type", Text, nullable=False),
+    Column("asset_class", Text, nullable=False),
+    Column("currency", String(3), nullable=False),
+    Column("inception_date", Date, nullable=False),
+    Column("exchange", Text, nullable=False),
+    Column("is_synthetic", Text, nullable=False),
+    CheckConstraint("currency = 'USD'"),
+    CheckConstraint("is_synthetic = 'True'"),
+)
+identifiers = Table(
+    "provider_identifiers",
+    metadata,
+    *security_columns(),
+    Column("provider", Text, primary_key=True),
+    Column("identifier_type", Text, primary_key=True),
+    Column("identifier", Text, nullable=False),
+    Column("valid_from", Date, primary_key=True),
+    Column("valid_to", Date),
+    security_fk(),
+    CheckConstraint("provider = 'SYNTHETIC'"),
+    CheckConstraint("valid_to IS NULL OR valid_to >= valid_from"),
+)
+prices = Table(
+    "daily_prices",
+    metadata,
+    *security_columns(),
+    Column("date", Date, primary_key=True),
+    *(Column(name, MONEY, nullable=False) for name in ("open", "high", "low", "close")),
+    Column("volume", Numeric(24, 0), nullable=False),
+    Column("currency", String(3), nullable=False),
+    Column("source", Text, nullable=False),
+    security_fk(),
+    CheckConstraint('"low" > 0 AND "low" <= "open" AND "low" <= "close"'),
+    CheckConstraint('"high" >= "open" AND "high" >= "close"'),
+    CheckConstraint("volume >= 0"),
+    CheckConstraint("currency = 'USD'"),
+    CheckConstraint("source = 'SYNTHETIC'"),
+)
+returns = Table(
+    "daily_returns",
+    metadata,
+    *security_columns(),
+    Column("date", Date, primary_key=True),
+    Column("daily_total_return", RATE),
+    Column("total_return_index", MONEY, nullable=False),
+    Column("methodology", Text, nullable=False),
+    security_fk(),
+    CheckConstraint("daily_total_return IS NULL OR daily_total_return > -1"),
+    CheckConstraint("total_return_index > 0"),
+    CheckConstraint("methodology = 'synthetic_total_return_v1'"),
+)
+actions = Table(
+    "corporate_actions",
+    metadata,
+    *security_columns(),
+    Column("ex_date", Date, primary_key=True),
+    Column("action_type", Text, primary_key=True),
+    Column("cash_amount_per_share", MONEY, nullable=False),
+    Column("currency", String(3), nullable=False),
+    Column("split_ratio", RATE, nullable=False),
+    security_fk(),
+    CheckConstraint("cash_amount_per_share >= 0"),
+    CheckConstraint("currency = 'USD'"),
+    CheckConstraint("action_type = 'CASH_DISTRIBUTION' AND split_ratio = 1"),
+)
+fundamentals = Table(
+    "fundamentals_monthly",
+    metadata,
+    *security_columns(),
+    Column("as_of_date", Date, primary_key=True),
+    Column("expense_ratio_decimal", RATE, nullable=False),
+    Column("aum_usd", MONEY, nullable=False),
+    Column("asset_class", Text, nullable=False),
+    Column("yield_percent", RATE, nullable=False),
+    Column("duration_years", RATE, nullable=False),
+    security_fk(),
+    CheckConstraint("expense_ratio_decimal >= 0 AND aum_usd >= 0 AND duration_years >= 0"),
+)
+fund_holdings = Table(
+    "fund_holdings_sample",
+    metadata,
+    *security_columns(),
+    Column("as_of_date", Date, primary_key=True),
+    Column("constituent_id", Text, primary_key=True),
+    Column("weight", RATE, nullable=False),
+    security_fk(),
+    CheckConstraint("weight >= 0 AND weight <= 1"),
+)
+models = Table(
+    "source_model_portfolios",
+    metadata,
+    batch_column(),
+    Column("portfolio_id", Text, primary_key=True),
+    Column("security_id", Text, primary_key=True),
+    Column("target_weight", RATE, nullable=False),
+    security_fk(),
+    CheckConstraint("target_weight >= 0 AND target_weight <= 1"),
+)
+risk_free = Table(
+    "risk_free_daily",
+    metadata,
+    batch_column(),
+    Column("date", Date, primary_key=True),
+    Column("annualized_risk_free_rate_decimal", RATE, nullable=False),
+    Column("source", Text, nullable=False),
+    CheckConstraint("source = 'SYNTHETIC'"),
+)
+calendar = Table(
+    "trading_calendar",
+    metadata,
+    batch_column(),
+    Column("date", Date, primary_key=True),
+    Column("classification", Text, nullable=False),
+    CheckConstraint("classification = 'synthetic_weekday_calendar_not_exchange_sessions'"),
+)
+source_files = Table(
+    "source_files",
+    metadata,
+    batch_column(),
+    Column("path", Text, primary_key=True),
+    Column("sha256", String(64), nullable=False),
+    Column("bytes", Integer, nullable=False),
+    Column("rows", Integer),
+    Column("columns", JSONB),
+    CheckConstraint("bytes >= 0 AND (rows IS NULL OR rows >= 0)"),
+)
+SOURCE_TABLES = {
+    "securities.csv": securities,
+    "security_identifiers.csv": identifiers,
+    "daily_prices.csv": prices,
+    "daily_total_returns.csv": returns,
+    "corporate_actions.csv": actions,
+    "fundamentals_monthly.csv": fundamentals,
+    "fund_holdings_sample.csv": fund_holdings,
+    "model_portfolios.csv": models,
+    "risk_free_daily.csv": risk_free,
+}

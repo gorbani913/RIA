@@ -15,7 +15,8 @@ APIs that RIA-App can retrieve. No business/frontend completion is claimed.
 - Remote initially had no branches, tags, commits or Actions workflows.
 - Established empty main commit `d8d75f9`; implementation branch `feature/repository-foundation`.
 - Foundation implementation commit: `bea4dd1`. Draft review PR: https://github.com/gorbani913/RIA/pull/1.
-  This log update and insignificant SQL whitespace cleanup follow that tested code commit.
+  Verified code/review revision: `e9e6147` (includes SQL whitespace cleanup and PR log).
+  This final documentation receipt follows that tested code revision; no implementation changes.
 - No force-push or merge. Existing source files were preserved byte-for-byte.
 - Branch protection GET returned HTTP403, requiring GitHub Pro or public visibility.
   **Protection is not active.** Repository visibility remains private.
@@ -87,9 +88,17 @@ Commands and reproduction instructions are in SETUP.md and TESTING.md.
   start times and mounts; **all 3 original volumes** retain their metadata. Old ria-postgres
   remains stopped. All 11 original source SHA-256 hashes match the initial inventory.
 
-Remote GitHub Actions were triggered for the pushed branch; Application CI and Pipeline CI
-were observed in progress. Final remote results are recorded in the PR checks and this log
-when available. The pull request is open and unmerged.
+Verified remote PR CI for `e9e6147`: **all six checks passed**. Pipeline and app each
+passed quality jobs on Python 3.12 and 3.13 and independent Docker/PostgreSQL jobs.
+Final remote Docker suites include the precision fixes: **30 pipeline tests passed;
+2 app tests passed**, with no skipped database tests in those Docker runs.
+
+- Pipeline receipt: https://github.com/gorbani913/RIA/actions/runs/45148986192
+- Application receipt: https://github.com/gorbani913/RIA/actions/runs/45148986139
+
+PR #1 is open, unmerged, and prepared for owner review. This documentation-only
+receipt update also triggers CI; its latest checks are authoritative in the PR.
+No main merge or branch-protection claim is implied.
 
 ## Review findings and limits
 

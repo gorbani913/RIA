@@ -2,9 +2,9 @@ name: Application CI
 on:
   push:
     branches: [main, "feature/**"]
-    paths: ["RIA-App/**", ".github/workflows/app.yml", ".codex/**", "scripts/**", "*.md"]
+    paths: ["RIA-App/**", "RIA-DataPipeline/**", ".github/workflows/app.yml", ".codex/**", "scripts/**", "*.md"]
   pull_request:
-    paths: ["RIA-App/**", ".github/workflows/app.yml", ".codex/**", "scripts/**", "*.md"]
+    paths: ["RIA-App/**", "RIA-DataPipeline/**", ".github/workflows/app.yml", ".codex/**", "scripts/**", "*.md"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,9 +39,16 @@ jobs:
         with:
           python-version: "3.13"
       - run: python scripts/init_dev_env.py --solution RIA-App
+      - run: python scripts/ensure_market_network.py
       - run: docker compose --env-file RIA-App/infrastructure/.env -f RIA-App/infrastructure/compose.yaml config -q
       - run: docker compose --env-file RIA-App/infrastructure/.env -f RIA-App/infrastructure/compose.yaml up --build -d --wait
       - run: docker compose --env-file RIA-App/infrastructure/.env -f RIA-App/infrastructure/compose.yaml run --build --rm test
       - run: curl --fail http://127.0.0.1:8102/health/live
+      - run: python scripts/init_dev_env.py --solution RIA-DataPipeline
+      - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml up --build -d --wait api
+      - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml run --build --rm refresh
+      - run: docker compose --env-file RIA-App/infrastructure/.env -f RIA-App/infrastructure/compose.yaml exec -T api python -m ria_app.verify_research
+      - if: always()
+        run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml down
       - if: always()
         run: docker compose --env-file RIA-App/infrastructure/.env -f RIA-App/infrastructure/compose.yaml down

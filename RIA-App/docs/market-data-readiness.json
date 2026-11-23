@@ -1,0 +1,15 @@
+{
+  "api_version": "1.0",
+  "as_of": "2026-11-20",
+  "availability": {
+    "available": 3058,
+    "unavailable": 242
+  },
+  "classification": "SYNTHETIC_DEVELOPMENT_ONLY",
+  "dataset_version": "1530d7e183e9280c159e6367c8eb827d6cc98215f94bd90b529bd9613b3348c6",
+  "required_metric_fields": 33,
+  "status": "ready",
+  "transport": "HTTP only; no pipeline database access",
+  "verified_metric_records": 3300,
+  "verified_security_count": 100
+}

@@ -2,9 +2,9 @@ name: Pipeline CI
 on:
   push:
     branches: [main, "feature/**"]
-    paths: ["RIA-Data/**", "RIA-DataPipeline/**", ".github/workflows/pipeline.yml", ".codex/**", "scripts/**", "*.md"]
+    paths: ["RIA-Data/**", "RIA-App/backend/src/ria_app/market_data.py", "RIA-App/backend/src/ria_app/verify_research.py", "RIA-DataPipeline/**", ".github/workflows/pipeline.yml", ".codex/**", "scripts/**", "*.md"]
   pull_request:
-    paths: ["RIA-Data/**", "RIA-DataPipeline/**", ".github/workflows/pipeline.yml", ".codex/**", "scripts/**", "*.md"]
+    paths: ["RIA-Data/**", "RIA-App/backend/src/ria_app/market_data.py", "RIA-App/backend/src/ria_app/verify_research.py", "RIA-DataPipeline/**", ".github/workflows/pipeline.yml", ".codex/**", "scripts/**", "*.md"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,10 +40,12 @@ jobs:
         with:
           python-version: "3.13"
       - run: python scripts/init_dev_env.py --solution RIA-DataPipeline
+      - run: python scripts/ensure_market_network.py
       - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml config -q
       - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml up --build -d --wait
       - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml run --rm migrate alembic check
-      - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml run --rm import-data
+      - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml run --build --rm refresh
+      - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml exec -T api python scripts/verify_research.py
       - run: docker compose --env-file RIA-DataPipeline/infrastructure/.env -f RIA-DataPipeline/infrastructure/compose.yaml run --build --rm test
       - run: curl --fail http://127.0.0.1:8101/health/live
       - if: always()

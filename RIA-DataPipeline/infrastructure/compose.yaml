@@ -33,9 +33,16 @@ services:
       context: ..
       dockerfile: infrastructure/Dockerfile
     container_name: ria-pipeline-v1-api
+    environment:
+      RIA_PIPELINE_READ_DATABASE_URL: postgresql+psycopg://ria_pipeline_reader:${PIPELINE_READ_PASSWORD:?Run scripts/init_dev_env.py}@postgres:5432/ria_pipeline
+      RIA_MARKET_DATA_API_KEY: ${RIA_MARKET_DATA_API_KEY:?Run scripts/init_dev_env.py}
+    networks:
+      default:
+      market-data:
+        aliases: [ria-market-data]
     ports: ["127.0.0.1:8101:8101"]
     depends_on:
-      migrate:
+      database-access:
         condition: service_completed_successfully
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/health/live', timeout=2)"]
@@ -55,6 +62,34 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+  database-access:
+    image: postgres:17@sha256:223efeb196329b55b3b9a13db144956411dbc18e727e59f681c3e0aede6475cf
+    user: postgres
+    environment:
+      PGPASSWORD: ${PIPELINE_POSTGRES_ADMIN_PASSWORD:?Run scripts/init_dev_env.py}
+      PIPELINE_READ_PASSWORD: ${PIPELINE_READ_PASSWORD:?Run scripts/init_dev_env.py}
+    volumes: ["./configure_access.sh:/config/configure_access.sh:ro"]
+    command: [sh, /config/configure_access.sh]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  refresh:
+    profiles: [refresh]
+    build:
+      target: base
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    environment:
+      RIA_PIPELINE_DATABASE_URL: postgresql+psycopg://ria_pipeline_owner:${PIPELINE_DB_PASSWORD:?Run scripts/init_dev_env.py}@postgres:5432/ria_pipeline
+    volumes:
+      - type: bind
+        source: ${RIA_SOURCE_DIR:-../../RIA-Data}
+        target: /data
+        read_only: true
+    command: [python, -m, ria_pipeline.refresh, --source, /data]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
   test:
     profiles: [test]
     build:
@@ -70,3 +105,7 @@ services:
 volumes:
   pipeline-postgres-v1:
     name: ria-pipeline-v1-postgres-data
+networks:
+  market-data:
+    name: ria-market-data-v1
+    external: true

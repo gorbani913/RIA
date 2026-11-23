@@ -93,3 +93,13 @@ Architect reviews boundaries and invariants; implementation stays within owned m
 QA executes checks; security reviews affected trust boundaries; DevOps verifies builds and CI;
 prepare the PR with evidence, limitations, migrations and acceptance criteria. Agents may
 combine roles for small changes, but must distinguish execution evidence from recommendations.
+
+## Current execution status
+
+Phase 0 merged in PR #1. The synthetic application-ready research milestone is implemented
+and verified locally: all100 profiles/3300metric records are published and consumed by
+RIA-App over HTTP; field coverage and independent numerical receipts are recorded in
+PROGRESS.md and each solution's readiness JSON. This milestone includes the requested safe
+folder-selection refresh utility. The next application milestone is identity/tenancy and
+adviser/client workflows against these contracts. Real-data ingestion/provider licensing
+remain deliberately separate; unavailable source fields are not calculation defects.

@@ -1,9 +1,9 @@
 # Architecture
 
-Status: architecture design with a limited authorized foundation extension: isolated
-PostgreSQL 17 development databases, initial Alembic migrations and validated synthetic
-CSV import. Production identity, tenant isolation, research analytics and reporting remain
-unimplemented. Execution evidence and exact migration/import results belong in `PROGRESS.md`.
+Status: synthetic application-ready research implemented: validated ingestion, financial
+analytics, immutable publication, authenticated read-only APIs and an independent app
+HTTP consumer. Production identity, tenant business workflows and reporting remain
+future milestones. Actual execution receipts are in PROGRESS.md.
 
 ## Solution boundaries
 
@@ -23,14 +23,14 @@ pipeline database. Separate PostgreSQL instances in local Compose make that boun
 visible; a production cluster may host separate databases with separately authorized roles.
 Do not introduce cross-database foreign keys, shared ORM models or shared private tables.
 
-## Phase 0 runtime
+## Current runtime
 
-Foundation APIs expose process health and their OpenAPI description. Initial migrations
-and synthetic import extend infrastructure; research APIs remain pending. A successful
-health response proves the API process responds; it does not prove database connectivity,
-market-data freshness or readiness for tenant traffic. Business endpoints stay absent
-until authentication, authorization and integration tests accompany them. Compose is
-development infrastructure, not a production deployment configuration.
+Both services retain explicit process liveness endpoints. The pipeline also serves
+authenticated versioned research through a SELECT-only database role. RIA-App consumes
+this over HTTP and has no pipeline database credentials. Readiness is verified by the
+all-universe consumer and independent financial oracle, not inferred from liveness.
+Tenant business endpoints remain absent until identity/object authorization and tests
+accompany them. Compose remains local development infrastructure.
 
 ## Intended modules
 
@@ -97,3 +97,18 @@ and recovery objectives; firm/client identity provisioning; real market-data lic
 custodian access; report rendering/storage; and independently reviewed regulatory controls
 remain open. None blocks a health-only foundation, but each must be resolved before its
 dependent feature is released.
+
+## Implemented research flow
+
+A selected full CSV snapshot becomes an immutable source batch. The provider input
+boundary loads canonical Decimal observations and reconciles stored prices/actions/returns.
+The pure analytics module produces 33 metric records and five dated series kinds.
+Publication normalizes availability/effective-dated fundamentals and development benchmark
+assignments, atomically freezes all records and their source evidence, then advances a
+nonregressing latest alias. A read-only API role serves only published versions. The app
+consumes those over authenticated HTTP and pins a version for consistent screens/reports.
+The API network does not connect either PostgreSQL service to the other solution.
+
+Real provider introduction changes ingestion/normalization and deliberately migrates
+synthetic-only source constraints; it does not require the app to query different tables
+or know a vendor brand. No production provider adapter/licensing is asserted yet.

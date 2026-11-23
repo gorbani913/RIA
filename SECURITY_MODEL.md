@@ -65,3 +65,21 @@ restore tests, incident response, monitoring and recovery targets remain future 
 
 No statement here certifies SEC, FINRA, SOC 2 or other legal/regulatory compliance. Current
 applicable obligations and control sufficiency require independent qualified verification.
+
+## Implemented research boundary
+
+Research routes require a constant-time checked service key and resolve only published
+versions. The pipeline API uses ria_pipeline_reader (SELECT grants only; no owner, superuser,
+createdb, createrole or BYPASSRLS). Source and research records are frozen after publication
+by row and TRUNCATE triggers, including INSERT and cross-batch move paths. Publication
+is transactional; incomplete or invalid calculations cannot advance latest. Latest aliases
+cannot be removed/renamed or regress by (as_of, published_at, version_id). Append-only
+publication events record transitions. Schema owners and superusers remain trusted
+administrators; trigger protections do not prevent an administrator disabling DDL controls.
+
+App and pipeline share only an explicitly labeled API network; their PostgreSQL services
+remain on separate private networks without host ports. API keys and database passwords
+are separate. Existing .env values are preserved; missing keys are generated and ignored.
+These are local service credentials, not tenant/browser authentication. Future business
+endpoints still require the identity/object/tenant controls above. Source folders are mounted
+read-only; dry-run performs no SQL writes, and optional comparisons use SELECT queries.

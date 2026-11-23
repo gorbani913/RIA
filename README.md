@@ -1,14 +1,17 @@
 # RIA wealth management platform
 
-Phase 0 foundation for two independently buildable solutions in one repository:
+Application-ready synthetic investment research in two independently buildable solutions:
 
-- `RIA-DataPipeline`: discovery, validation, PostgreSQL import; research analytics and publication next.
-- `RIA-App`: adviser/client SaaS foundation; business capabilities are planned.
+- `RIA-DataPipeline`: validated ingestion, financial analytics, immutable publication and authenticated research APIs.
+- `RIA-App`: independent HTTP research consumer and SaaS foundation; tenant business workflows are next.
 - `RIA-Data`: original, immutable **synthetic development data**. Every observation
   is fabricated, including benchmarks, fund assets, sample holdings, and risk-free rates.
 
 No real accounts, investment advice, trading, or production financial services are
-implemented. The current APIs expose process health only.
+implemented. The pipeline publishes research under `/api/v1`; the app consumes it over HTTP.
+The source universe has 100 synthetic securities with 33 metric records per security.
+See the [verified research report](RIA-DataPipeline/docs/research-readiness.json) for actual
+coverage, expected unavailable fields and independent numerical reconciliation.
 
 Setup commands: [SETUP.md](SETUP.md). Research availability: [METRIC_COVERAGE.md](METRIC_COVERAGE.md).
 
